@@ -442,12 +442,22 @@ p:last-child {
 .logo-icon {
   width: 44px;
   height: 44px;
-  background: var(--color-primary);
-  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border: 1px solid rgba(2, 132, 199, 0.3);
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--color-accent);
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.18);
+  flex-shrink: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-logo:hover .logo-icon {
+  transform: translateY(-2px);
+  border-color: rgba(2, 132, 199, 0.6);
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.3);
 }
 
 .logo-text {

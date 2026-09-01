@@ -15,6 +15,15 @@
     dir: localStorage.getItem('aquapro_dir') || 'ltr'
   };
 
+  function getImagePath(path) {
+    if (!path) return '';
+    const isSubfolder = window.location.pathname.includes('/pages/') || window.location.pathname.includes('/documentation/');
+    if (isSubfolder && !path.startsWith('../') && !path.startsWith('/')) {
+      return '../' + path;
+    }
+    return path;
+  }
+
   // Sample Product Database for Quick View & Dynamic Filters
   const PRODUCTS_DB = [
     {
@@ -437,7 +446,7 @@
     STORE.rfqItems.forEach((item, idx) => {
       html += `
         <div class="rfq-item">
-          <img src="${item.image}" alt="${item.title}" class="rfq-item-thumb">
+          <img src="${getImagePath(item.image)}" alt="${item.title}" class="rfq-item-thumb">
           <div class="rfq-item-details">
             <h5 style="font-size: 0.9rem; margin-bottom: 0.2rem;">${item.title}</h5>
             <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.4rem;">SKU: ${item.sku} | ${item.brand}</div>
@@ -492,7 +501,7 @@
       document.getElementById('qvRating').textContent = prod.rating;
       document.getElementById('qvPrice').textContent = prod.price;
       document.getElementById('qvDescription').textContent = prod.description;
-      document.getElementById('qvImage').src = prod.image;
+      document.getElementById('qvImage').src = getImagePath(prod.image);
       document.getElementById('qvImage').alt = prod.title;
 
       const qvAddBtn = document.getElementById('qvAddRfqBtn');
@@ -610,7 +619,7 @@
         <div class="product-card">
           <div class="product-thumb">
             <span class="badge badge-blue product-badge-top">${prod.category}</span>
-            <img src="${prod.image}" alt="${prod.title}" loading="lazy">
+            <img src="${getImagePath(prod.image)}" alt="${prod.title}" loading="lazy">
             <button class="btn btn-secondary btn-sm product-quick-btn quick-view-trigger" data-product-id="${prod.id}">Quick View</button>
           </div>
           <div class="product-info">
